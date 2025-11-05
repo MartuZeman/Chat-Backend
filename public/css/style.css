@@ -1,0 +1,99 @@
+/* ======== ESTILOS GENERALES ======== */
+body {
+    font-family: "Poppins", sans-serif;
+    background: #f4f6f9;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* ======== CONTENEDOR PRINCIPAL ======== */
+div {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    width: 400px;
+    max-width: 90%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ======== TÍTULO ======== */
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+/* ======== FORMULARIO ======== */
+#formChat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#formChat input {
+    padding: 10px;
+    border: 1px solid #dcdde1;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+#formChat input:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 3px rgba(52, 152, 219, 0.4);
+}
+
+#formChat button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+#formChat button:hover {
+    background-color: #2980b9;
+}
+
+/* ======== CHAT BOX ======== */
+#chatBox {
+    background: #ecf0f1;
+    border-radius: 8px;
+    padding: 15px;
+    height: 300px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* ======== MENSAJES ======== */
+#chatBox p {
+    background: #fff;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+#chatBox p:nth-child(odd) {
+    background-color: #dff9fb;
+    align-self: flex-start;
+}
+
+#chatBox p:nth-child(even) {
+    background-color: #f6e58d;
+    align-self: flex-end;
+}

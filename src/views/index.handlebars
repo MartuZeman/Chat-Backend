@@ -1,0 +1,57 @@
+<div>
+    <h1>Chat</h1>
+
+    <form id="formChat">
+        <input type="text" id="inputUsername" placeholder="Nombre de usuario" required>
+        <input type="text" id="inputChat" placeholder="Ingrese su mensaje" required>
+        <button type="submit">Enviar</button>
+    </form>
+
+    <div id="chatBox"></div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+    //iniciamos la conexion desde nuestro cliente
+    const socket = io();
+
+    //recibir mensaje de bienvenida
+    socket.on("welcome", (data)=>{
+        console.log(data.greeting)
+    })
+
+    //formulario de mensajes
+    const formChat = document.getElementById("formChat")
+    const inputChat = document.getElementById("inputChat")
+    const inputUsername = document.getElementById("inputUsername")
+
+    //Evento del formulario
+    formChat.addEventListener("submit", (event)=>{
+        event.preventDefault();
+
+        const message = inputChat.value;
+        const username = inputUsername.value;
+        inputChat.value = ""
+        //Emitimos un evento de nuevo mensaje al servidor
+        socket.emit("new message",{message,username})
+
+    });
+
+    //capturamos los mensajes nuevos
+
+    socket.on("broadcast new message", (data)=>{
+        // insertamos el nuevo mensaje en el html
+        const chatBox = document.getElementById("chatBox")
+
+        chatBox.innerHTML += `<p> ${data.username} - ${data.message} </p>`
+    })
+
+    //capturamos el historial de mensajes
+    socket.on("message history", (messages)=>{
+        const chatBox = document.getElementById("chatBox")
+        messages.forEach((dataMessage)=>{
+            chatBox.innerHTML += `<p> ${dataMessage.username} - ${dataMessage.message} </p>`
+        })
+    })
+
+</script>
